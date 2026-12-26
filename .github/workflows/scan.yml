@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write   # 需要把 净EV榜.json 提交回仓库
 
+concurrency:
+  group: alchemy-daily
+  cancel-in-progress: false
+
 jobs:
   scan:
     runs-on: ubuntu-latest
@@ -22,7 +26,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: 运行云端扫描（约 50-60 分钟）
+      - name: 运行云端扫描（统一引擎 · 约 85 分钟）
         env:
           STEAMDT_API_KEY: ${{ secrets.STEAMDT_API_KEY }}
         run: python 云端扫描.py
